@@ -1,9 +1,13 @@
 {
   "name": "contextlink",
+  "version": "1.0.0",
   "description": "Group your skills, agents and plugins into contexts (Design, Web, SEO...) and bring in only the ones the current task needs.",
   "author": { "name": "Arnaud Prioul", "url": "https://github.com/arnaudprioul" },
   "homepage": "https://github.com/arnaudprioul/contextlink",
   "repository": "https://github.com/arnaudprioul/contextlink",
   "license": "MIT",
-  "keywords": ["skills", "context", "project-setup"]
+  "keywords": ["skills", "context", "project-setup"],
+  "icon": ".claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/arnaudprioul/contextlink#readme",
+  "supportUrl": "https://github.com/arnaudprioul/contextlink/issues"
 }
