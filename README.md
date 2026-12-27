@@ -113,6 +113,14 @@ To keep contexts somewhere else, set `CTX_ROOT` in `~/.claude/settings.json`, us
 - MCP servers are added at local scope: they stay on your machine and never touch the repository. They connect from the next session.
 - Contexts cannot be linked into your home folder, because that would load them everywhere.
 
+## Data and privacy
+
+`contextlink` runs entirely on your machine. Its scripts only read and write local files:
+no telemetry, no phone-home, no accounts. Skill and agent links stay on your machine, and
+MCP servers are added at local scope. When you ask Claude to install a skill, the commands
+it runs (`npx`, `git`) download from the link you provided, but the plugin itself never
+transmits your data.
+
 ## Development
 
 Clone the repository and link it into your personal skills. Claude Code then loads the skill and the hook from your working copy:
