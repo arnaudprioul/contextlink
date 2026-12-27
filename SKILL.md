@@ -1,10 +1,10 @@
 ---
-name: init-context
-description: Brings the right skill contexts (Design, Web, SEO...) into the current project. Use when a task calls for a context the project does not have yet (UX/UI, marketing site, SEO, video...), or when the user types /init-context or asks to add, change, create or clean up a project's contexts. Also use before installing any skill, plugin, MCP server or standalone app or tool (from a link, repository or folder), to choose its context and folder with the user. Not for a project's own dependencies.
+name: contextlink
+description: Brings the right skill contexts (Design, Web, SEO...) into the current project. Use when a task calls for a context the project does not have yet (UX/UI, marketing site, SEO, video...), or when the user types /contextlink or asks to add, change, create or clean up a project's contexts. Also use before installing any skill, plugin, MCP server or standalone app or tool (from a link, repository or folder), to choose its context and folder with the user. Not for a project's own dependencies.
 allowed-tools: Bash("${CLAUDE_SKILL_DIR}/scripts/read-context.sh" *) Bash("${CLAUDE_SKILL_DIR}/scripts/list-contexts.sh" *)
 ---
 
-# init-context
+# contextlink
 
 A context is a folder `<root>/<Name>/.claude/` holding `skills/`, `agents/`, a `settings.json` (`enabledPlugins`)
 and an `mcp.json` (`mcpServers`).
@@ -35,7 +35,7 @@ The session-start hook gives the linked and unlinked contexts. To refresh that l
 If the user cannot be asked (non-interactive run, subagent), use **This task only**.
 If the current folder is a parent of several projects, link into the project the task is about, never the parent.
 
-## Manual mode: `/init-context`
+## Manual mode: `/contextlink`
 
 1. Ask which contexts the project should have, with `AskUserQuestion` and `multiSelect: true`
    (4 options per question, 4 questions at most, grouped by theme). Say which ones are linked already and

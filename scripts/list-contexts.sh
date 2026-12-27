@@ -38,7 +38,7 @@ for dir in "$CTX_ROOT"/*/; do
 done
 
 if [ -z "$linked$missing" ]; then
-  echo "init-context: no context in $CTX_ROOT yet. Do not bring it up; if the user asks for contexts, use the init-context skill to create the first ones."
+  echo "contextlink: no context in $CTX_ROOT yet. Do not bring it up; if the user asks for contexts, use the contextlink skill to create the first ones."
   exit 0
 fi
 
@@ -47,9 +47,9 @@ config="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"; known="$CTX_ROOT/.global"
 globals() {
   for f in "$config/skills"/*/SKILL.md; do
     [ -f "$f" ] || continue
-    f="${f%/SKILL.md}"; [ "${f##*/}" = init-context ] || echo "${f##*/}"
+    f="${f%/SKILL.md}"; [ "${f##*/}" = contextlink ] || echo "${f##*/}"
   done
-  plugins "$config/settings.json" | grep -v '^init-context@'
+  plugins "$config/settings.json" | grep -v '^contextlink@'
 }
 unsorted=""
 if [ -e "$known" ]; then
@@ -62,14 +62,14 @@ fi
 
 linked="${linked#, }"; missing="${missing#, }"
 cat <<TXT
-init-context: the user's skills are grouped into contexts in $CTX_ROOT.
+contextlink: the user's skills are grouped into contexts in $CTX_ROOT.
 Linked to this project: ${linked:-none}
 Not linked: ${missing:-none}
 Before starting a task, pick the context(s) it needs from its meaning (UX or UI work: a design context; coding a marketing site: a web context).
 - Linked: use its skills.
-- Not linked: apply "Automatic mode" of the init-context skill before starting. It asks the user whether to add the context.
+- Not linked: apply "Automatic mode" of the contextlink skill before starting. It asks the user whether to add the context.
 - No match, or a trivial request: carry on and say nothing about contexts.
-- Asked to install a skill, plugin, MCP server or standalone app (not a project dependency): apply "Placing a new skill" of the init-context skill first.
+- Asked to install a skill, plugin, MCP server or standalone app (not a project dependency): apply "Placing a new skill" of the contextlink skill first.
 TXT
 [ -z "$unsorted" ] || echo "Not sorted yet: ${unsorted#, }. They load in every project. End your first reply of the session, even to a trivial request, with one line naming them and offering to sort them (\"Placing a new skill\"). Do not repeat it."
 exit 0

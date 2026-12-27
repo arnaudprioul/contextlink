@@ -1,8 +1,8 @@
-# init-context
+# contextlink
 
-A Claude Code plugin that loads the right skills for the task, and only those.
+Link the right skill contexts into a project, and only those.
 
-You group your skills into contexts: `Design`, `Web`, `SEO`, `Video`... Ask for a UX review and Claude picks `Design`. Ask for a marketing site and it picks `Web`. If the project does not have that context yet, Claude asks before adding it, so each project ends up with the contexts it uses and nothing else.
+`contextlink` is a Claude Code plugin. You group your skills into contexts — `Design`, `Web`, `SEO`, `Video`... Ask for a UX review and Claude picks `Design`. Ask for a marketing site and it picks `Web`. If the project does not have that context yet, Claude asks before adding it, so each project ends up with the contexts it uses and nothing else.
 
 ## Why use it
 
@@ -38,14 +38,14 @@ Before you rely on these numbers:
 In a Claude Code session:
 
 ```
-/plugin install init-context --marketplace arnaudprioul/init-context
+/plugin install contextlink --marketplace arnaudprioul/contextlink
 ```
 
 Or from your shell:
 
 ```sh
-claude plugin marketplace add arnaudprioul/init-context
-claude plugin install init-context@init-context
+claude plugin marketplace add arnaudprioul/contextlink
+claude plugin install contextlink@contextlink
 ```
 
 This installs the skill and its hook together. It needs Claude Code 2.1.275 or later, `bash` and [`jq`](https://jqlang.org).
@@ -59,7 +59,14 @@ This installs the skill and its hook together. It needs Claude Code 2.1.275 or l
    - **This task only**: Claude reads the skills it needs and writes nothing.
    - **No**: Claude carries on without it.
 
-Run the skill yourself (`/init-context`) to choose all the contexts of a project at once, or to remove some. You see a preview before anything is removed.
+## Commands
+
+| Command | What it does |
+|---|---|
+| `/plugin install contextlink --marketplace arnaudprioul/contextlink` | Installs the plugin: the skill and the session-start hook together. |
+| `/plugin` | Browse, install, enable and disable plugins and the marketplaces they come from. |
+| `/contextlink` | Runs the skill yourself: choose all the contexts of a project at once, or remove some. You see a preview before anything is removed. |
+| `/reload-plugins` | Applies newly enabled plugins and MCP servers, which need it after a context is linked. |
 
 ## Adding a skill
 
@@ -88,7 +95,7 @@ A context is a folder in `~/Contexts`:
     ...
 ```
 
-No contexts yet? Run the skill and Claude will suggest a grouping of the skills you already have. This repository ships no skills of its own besides `init-context`.
+No contexts yet? Run the skill and Claude will suggest a grouping of the skills you already have. This repository ships no skills of its own besides `contextlink`.
 
 To keep contexts somewhere else, set `CTX_ROOT` in `~/.claude/settings.json`, using an absolute path:
 
@@ -111,9 +118,14 @@ To keep contexts somewhere else, set `CTX_ROOT` in `~/.claude/settings.json`, us
 Clone the repository and link it into your personal skills. Claude Code then loads the skill and the hook from your working copy:
 
 ```sh
-git clone https://github.com/arnaudprioul/init-context.git
-ln -s "$PWD/init-context" ~/.claude/skills/init-context
-init-context/tests/test.sh
+git clone https://github.com/arnaudprioul/contextlink.git
+ln -s "$PWD/contextlink" ~/.claude/skills/contextlink
+```
+
+Then run the test suite from the repository folder:
+
+```sh
+tests/test.sh
 ```
 
 ## License
